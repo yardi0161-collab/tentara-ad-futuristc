@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Tentara</title>
+
+<style>
+body{
+    background:#1f2520;
+    font-family:Arial,sans-serif;
+    color:white;
+    padding:20px;
+}
+
+.header{
+    background:#3d5a2b;
+    border:3px solid black;
+    padding:20px;
+    border-radius:10px;
+    margin-bottom:20px;
+}
+
+.nama{
+    font-size:30px;
+    font-weight:bold;
+}
+
+.fraksi{
+    background:#6b8e23;
+    color:black;
+    display:inline-block;
+    padding:8px 15px;
+    border-radius:5px;
+    margin-top:10px;
+}
+
+.card{
+    background:#4a5d23;
+    border:3px solid black;
+    padding:20px;
+    border-radius:10px;
+    margin-bottom:15px;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+.card:hover{
+    transform:scale(1.02);
+}
+
+.form{
+    display:none;
+    background:#37452a;
+    border:3px solid black;
+    padding:20px;
+    border-radius:10px;
+    margin-top:-5px;
+    margin-bottom:15px;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    margin-bottom:15px;
+    border:none;
+    border-radius:5px;
+}
+
+button{
+    background:#6b8e23;
+    border:none;
+    padding:12px;
+    width:100%;
+    font-weight:bold;
+    border-radius:5px;
+    cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+    <div class="nama">NAMA ANGGOTA</div>
+    <div class="fraksi">FRAKSI TENTARA</div>
+</div>
+
+<!-- DUTY -->
+
+<div class="card" onclick="bukaDuty()">
+    <h2>📋 LAPORAN DUTY</h2>
+    <p>Klik untuk membuat laporan duty</p>
+</div>
+
+<div id="duty" class="form">
+
+    <h3>Laporan Duty</h3>
+
+    <label>Jam Awal Duty</label>
+    <input type="time">
+
+    <label>Jam Selesai Duty</label>
+    <input type="time">
+
+    <label>Upload Foto Bukti</label>
+    <input type="file">
+
+    <button>Kirim Laporan Duty</button>
+
+</div>
+
+<!-- PATROLI -->
+
+<div class="card" onclick="bukaPatroli()">
+    <h2>🚔 LAPORAN PATROLI</h2>
+    <p>Klik untuk membuat laporan patroli</p>
+</div>
+
+<div id="patroli" class="form">
+
+    <h3>Laporan Patroli</h3>
+
+    <label>Lokasi Patroli</label>
+    <input type="text" placeholder="Masukkan lokasi">
+
+    <label>Upload Foto Bukti</label>
+    <input type="file">
+
+    <button>Kirim Laporan Patroli</button>
+
+</div>
+
+<!-- CUTI -->
+
+<div class="card" onclick="bukaCuti()">
+    <h2>📅 IZIN CUTI</h2>
+    <p>Klik untuk mengajukan izin cuti</p>
+</div>
+
+<div id="cuti" class="form">
+
+    <h3>Pengajuan Izin Cuti</h3>
+
+    <label>Tanggal Mulai</label>
+    <input type="date">
+
+    <label>Tanggal Selesai</label>
+    <input type="date">
+
+    <label>Alasan Cuti</label>
+    <input type="text" placeholder="Masukkan alasan cuti">
+
+
+    <button>Kirim Pengajuan Cuti</button>
+
+</div>
+
+<script>
+
+function tutupSemua(){
+    document.getElementById("duty").style.display="none";
+    document.getElementById("patroli").style.display="none";
+    document.getElementById("cuti").style.display="none";
+}
+
+function bukaDuty(){
+    let duty = document.getElementById("duty");
+
+    if(duty.style.display==="block"){
+        duty.style.display="none";
+    }else{
+        tutupSemua();
+        duty.style.display="block";
+    }
+}
+
+function bukaPatroli(){
+    let patroli = document.getElementById("patroli");
+
+    if(patroli.style.display==="block"){
+        patroli.style.display="none";
+    }else{
+        tutupSemua();
+        patroli.style.display="block";
+    }
+}
+
+function bukaCuti(){
+    let cuti = document.getElementById("cuti");
+
+    if(cuti.style.display==="block"){
+        cuti.style.display="none";
+    }else{
+        tutupSemua();
+        cuti.style.display="block";
+    }
+}
+
+</script>
+
+</body>
+</html>
